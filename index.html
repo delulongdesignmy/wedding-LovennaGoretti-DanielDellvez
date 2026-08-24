@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wedding Invitation | Daniel & Lovenna</title>
+    <!-- Fonts: Alice -->
+    <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --cream: #FDFBF7;
+            --cream-dark: #E8E1D5;
+            --navy-brown: #3E2F28;
+            --navy-brown-light: #5A443B;
+            --text-dark: #1A1A1A;
+            --glass-cream: rgba(253, 251, 247, 0.85);
+            --gold: #C5A880;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Body Background outside the 3x5 App Frame */
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Alice', serif;
+            color: var(--cream);
+            background-color: #1a1a1a; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4, .stat-num, .popup-title {
+            font-family: 'Alice', serif;
+        }
+
+        /* --- 3x5 App Wrapper --- */
+        #app-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: calc(100vh * (3/5)); 
+            max-height: 100vh;
+            background-image: url('https://i.supaimg.com/429774af-3259-4082-8f57-06fe497c761c/1b9da991-5c66-471f-9fd5-22c37e1b4791.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* --- Cover / Welcome Screen --- */
+        #cover-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            background-color: transparent;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            z-index: 0;
+        }
+
+        .door {
+            width: 50%;
+            height: 100%;
+            background: rgba(62, 47, 40, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: relative;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+            border-right: 1px solid rgba(197, 168, 128, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .door.right {
+            border-right: none;
+            border-left: 1px solid rgba(197, 168, 128, 0.3);
+        }
+
+        #cover-screen.open .door.left {
+            transform: translateX(-100%);
+        }
+
+        #cover-screen.open .door.right {
+            transform: translateX(100%);
+        }
+
+        .cover-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1001;
+            width: 80%;
+            max-width: 400px;
+            transition: opacity 0.5s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--navy-brown), var(--navy-brown-light));
+            color: var(--cream);
+            border: 1px solid var(--gold);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-family: 'Alice', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* --- Main Content Area --- */
+        #main-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch; 
+            opacity: 0;
+            transition: opacity 1s ease; 
+        }
+
+        #main-container.visible {
+            opacity: 1;
+        }
+
+        .section {
+            height: 100%; 
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent; 
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Soft Scroll Fade Up Utilities */
+        .full-size {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fade-up-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-up-element.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            z-index: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(62,47,40,0.4) 100%);
+            z-index: 2;
+        }
+
+        /* --- Wishes, Stats & Gallery Section (Glassy Cream) --- */
+        .wishes-section {
+            height: auto;
+            min-height: 100%;
+            background: var(--glass-cream);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: var(--navy-brown);
+            padding: 60px 20px 100px 20px;
+            scroll-snap-align: start;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            position: relative;
+            z-index: 3;
+        }
+
+        .section-title-dark {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--navy-brown);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8); 
+        }
+
+        .floral-accents {
+            text-align: center;
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .wishes-form {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Alice', serif;
+            background: var(--cream);
+            color: var(--navy-brown);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        /* --- Display Auto Wishes --- */
+        .wishes-list-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .wishes-list-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .wishes-list-container::-webkit-scrollbar-thumb {
+            background: rgba(197, 168, 128, 0.5); 
+            border-radius: 10px;
+        }
+
+        .wish-item {
+            background: rgba(253, 251, 247, 0.95);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--navy-brown);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: left;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wish-name {
+            font-weight: bold;
+            color: var(--navy-brown);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .wish-text {
+            color: #444;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .gallery-container {
+            width: 100%;
+            padding: 20px 0;
+            background-color: transparent;
+        }
+
+        .swiper-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 20px;
+            gap: 20px;
+        }
+
+        .swiper-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Premium Gallery Slide Style */
+        .gallery-slide {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15), inset 0 0 0 1px rgba(197, 168, 128, 0.5);
+            background: linear-gradient(145deg, rgba(253, 251, 247, 0.95), rgba(232, 225, 213, 0.95));
+            padding: 12px;
+            position: relative;
+        }
+
+        .gallery-slide::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1.5px solid var(--gold);
+            border-radius: 12px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 60vh;
+            object-fit: contain;
+            display: block;
+            background: transparent;
+            border-radius: 6px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        /* --- Bottom Navigation (Floating Bar) --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.7); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 5px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 900;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.5s ease 0.5s; 
+        }
+
+        .bottom-nav.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.75rem;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 25%;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            -webkit-text-stroke: 1px var(--text-dark);
+            color: transparent;
+        }
+        
+        .nav-item.active i {
+            color: var(--navy-brown);
+            -webkit-text-stroke: 0;
+        }
+
+        /* --- Popups (Floating Card) --- */
+        .popup-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-card {
+            background: rgba(253, 251, 247, 0.85); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            border-left: 1px solid rgba(255, 255, 255, 0.6);
+            border-right: 1px solid rgba(255, 255, 255, 0.6);
+            width: 100%;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 30px 20px 40px 20px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 85%;
+            overflow-y: auto;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(240, 240, 240, 0.8);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .popup-title {
+            color: var(--navy-brown);
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            font-size: 1.5rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .map-address {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .qr-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .qr-container img {
+            max-width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .music-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .album-cover {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--navy-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: spin 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .album-cover.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .player-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .ctrl-btn {
+            background: rgba(240, 240, 240, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--navy-brown);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .volume-slider {
+            width: 100%;
+            max-width: 200px;
+            accent-color: var(--navy-brown);
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            background: rgba(249, 249, 249, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(238, 238, 238, 0.8);
+        }
+        
+        .contact-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-wa { background: #25D366; color: white; }
+        .btn-call { background: var(--navy-brown); color: var(--cream); }
+
+        /* --- Glitter Canvas --- */
+        #glitter-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 800;
+        }
+
+        /* Typography Utilities */
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 1rem; }
+        .text-small { font-size: 0.8rem; color: #666; }
+        
+    </style>
+</head>
+<body>
+
+    <!-- 3x5 App Frame -->
+    <div id="app-wrapper">
+
+        <!-- Audio Element -->
+        <audio id="bg-music" loop>
+            <source src="https://arleta.site/interactivelink/5864/VID_20260823_111144_697.mp4" type="audio/mp4">
+        </audio>
+
+        <!-- Cover Screen -->
+        <div id="cover-screen">
+            <video class="hero-video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_102849_0000.mp4" autoplay loop muted playsinline></video>
+            <div class="door left"></div>
+            <div class="door right"></div>
+            <div class="cover-content">
+                <button class="btn-primary" id="btn-open-invite">
+                    <i class="fa-solid fa-envelope-open-text"></i> Open Invitation
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div id="main-container">
+            <!-- Glitter Canvas -->
+            <canvas id="glitter-canvas"></canvas>
+
+            <!-- Section 1 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_101308_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_101358_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Gallery Section (Glassy Cream) -->
+            <section class="wishes-section" style="padding-top: 40px; padding-bottom: 40px; min-height: auto;">
+                <div class="fade-up-element" style="width: 100%;">
+                    <div class="floral-accents"><i class="fa-brands fa-pagelines"></i></div>
+                    <h2 class="section-title-dark" style="margin-bottom: 20px;">Our Gallery</h2>
+                    <div class="gallery-container">
+                        <div class="swiper-wrapper">
+                            <div class="gallery-slide">
+                                <img src="https://i.supaimg.com/5a356f20-8fc5-4a7c-b159-90f78fd09c9a/89693f7c-0619-4762-97b5-80c6b2f99b4f.jpg" alt="Gallery 1">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="https://i.supaimg.com/5a356f20-8fc5-4a7c-b159-90f78fd09c9a/03f0517b-40fa-45c7-946d-b78d68728827.jpg" alt="Gallery 2">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="https://i.supaimg.com/5a356f20-8fc5-4a7c-b159-90f78fd09c9a/81cc3351-45af-4796-8ec7-2b475f5dc19c.jpg" alt="Gallery 3">
+                            </div>
+                        </div>
+                        <p class="text-center mt-3 text-small" style="color: #444; font-weight: 600;">Swipe <i class="fa-solid fa-arrow-right-long"></i></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_101446_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_101517_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_103802_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="section">
+                <div class="fade-up-element full-size">
+                    <video class="video-bg" src="https://arleta.site/interactivelink/5864/Lovenna-Daniel-Wedding_20260823_101558_0000.mp4" autoplay loop muted playsinline></video>
+                    <div class="overlay"></div>
+                </div>
+            </section>
+
+            <!-- Wishes Section (Glassy Cream) -->
+            <section class="wishes-section">
+                <div class="fade-up-element" style="width: 100%;">
+                    <div class="floral-accents"><i class="fa-solid fa-leaf"></i></div>
+
+                    <h2 class="section-title-dark">Send Your Wishes</h2>
+                    <div class="wishes-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" id="wish-name">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Write your wishes here..." id="wish-msg"></textarea>
+                        </div>
+                        <button class="btn-primary btn-full" id="btn-submit-wish">Submit Wish</button>
+                    </div>
+                    
+                    <!-- Display Auto Wishes Container -->
+                    <div class="wishes-list-container">
+                        <h3 style="color: var(--navy-brown); font-size: 1.2rem; margin-bottom: 15px; text-align: center; font-family: 'Alice', serif;">Guest Wishes</h3>
+                        <div id="wishes-display">
+                            <!-- Default initial message (Empty state) -->
+                            <div style="text-align: center; padding: 20px; font-style: italic; color: #666;">
+                                Be the first to leave a wish!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="text-align: center; margin-top: 40px; color: #444; font-size: 0.8rem; padding-bottom: 50px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                        <span>@design by delulonginvitation</span>
+                        <a href="https://tiktok.com/@delulonginvitation" target="_blank" style="color: var(--navy-brown); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                            <i class="fa-brands fa-tiktok" style="font-size: 1.1rem;"></i> 
+                            <span style="font-size: 0.75rem;">delulonginvitation</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item" data-target="popup-lokasi">
+                <i class="fa-solid fa-location-dot" style="-webkit-text-stroke: 1px var(--text-dark); color: transparent;"></i>
+                <span>Location</span>
+            </button>
+            <button class="nav-item" data-target="popup-gift">
+                <i class="fa-solid fa-gift" style="-webkit-text-stroke: 1px var(--text-dark); color: transparent;"></i>
+                <span>Gift</span>
+            </button>
+            <button class="nav-item" data-target="popup-music">
+                <i class="fa-solid fa-music" style="-webkit-text-stroke: 1px var(--text-dark); color: transparent;"></i>
+                <span>Music</span>
+            </button>
+            <button class="nav-item" data-target="popup-hubungi">
+                <i class="fa-regular fa-address-book"></i>
+                <span>Contact</span>
+            </button>
+        </nav>
+
+        <!-- Popups Overlay Container -->
+        <div class="popup-overlay" id="popup-container">
+
+            <!-- Location Popup -->
+            <div class="popup-card" id="popup-lokasi" style="display: none;">
+                <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                <h2 class="popup-title" style="font-size: 1.3rem;">Daniel Dellvez & Lovenna Goretti</h2>
+                
+                <div class="map-address">
+                    <strong>Wedding Reception</strong><br>
+                    Rumah Anggit Batu 15<br>
+                    Jalan Selangau/Mukah<br>
+                    96400 Mukah, Sarawak.
+                </div>
+
+                <a href="https://maps.app.goo.gl/wU6vYqtTy82LRa566?g_st=aw" target="_blank" class="btn-primary btn-full">
+                    <i class="fa-solid fa-map-location-dot"></i> Open Google Maps
+                </a>
+            </div>
+
+            <!-- Gift Popup -->
+            <div class="popup-card" id="popup-gift" style="display: none;">
+                <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                <h2 class="popup-title">Wedding Gift</h2>
+                
+                <p class="text-center text-small" style="margin-bottom: 20px;">Your presence and prayers mean the world to us.</p>
+
+                <div class="qr-container">
+                    <img src="https://i.supaimg.com/5a356f20-8fc5-4a7c-b159-90f78fd09c9a/e659336f-e2ff-4b80-917f-a0c2e1c38d97.jpg" alt="QR DuitNow">
+                </div>
+
+                <a href="https://i.supaimg.com/5a356f20-8fc5-4a7c-b159-90f78fd09c9a/e659336f-e2ff-4b80-917f-a0c2e1c38d97.jpg" target="_blank" class="btn-primary btn-full" style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-download"></i> Download QR Image
+                </a>
+                
+                <a href="https://wa.me/601163761743?text=Hi%20Lovenna,%20here%20is%20the%20receipt%20for%20my%20wedding%20gift." target="_blank" class="btn-primary btn-full" style="background: #25D366; border-color: #25D366;">
+                    <i class="fa-brands fa-whatsapp"></i> Send Receipt to Lovenna
+                </a>
+            </div>
+
+            <!-- Music Popup -->
+            <div class="popup-card" id="popup-music" style="display: none;">
+                <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                <h2 class="popup-title">Beautiful In White</h2>
+                
+                <div class="music-player">
+                    <div class="album-cover" id="album-art">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    
+                    <div class="player-controls">
+                        <button class="ctrl-btn" id="btn-mute"><i class="fa-solid fa-volume-high"></i></button>
+                        <button class="ctrl-btn" id="btn-play" style="width: 60px; height: 60px; background: var(--navy-brown); color: var(--cream);">
+                            <i class="fa-solid fa-pause"></i>
+                        </button>
+                    </div>
+                    
+                    <div style="width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                        <i class="fa-solid fa-volume-low text-small"></i>
+                        <input type="range" id="volume-ctrl" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                        <i class="fa-solid fa-volume-high text-small"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Popup -->
+            <div class="popup-card" id="popup-hubungi" style="display: none;">
+                <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                <h2 class="popup-title">Contact Us</h2>
+                
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="contact-name">Helen Tingum</div>
+                        <div class="contact-actions">
+                            <a href="https://wa.me/601131999839" target="_blank" class="btn-sm btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                            <a href="tel:+601131999839" class="btn-sm btn-call"><i class="fa-solid fa-phone"></i> Call</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-name">Ani Male</div>
+                        <div class="contact-actions">
+                            <a href="https://wa.me/60167088687" target="_blank" class="btn-sm btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                            <a href="tel:+60167088687" class="btn-sm btn-call"><i class="fa-solid fa-phone"></i> Call</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div> <!-- End of 3x5 App Frame -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnOpen = document.getElementById('btn-open-invite');
+            const coverScreen = document.getElementById('cover-screen');
+            const mainContainer = document.getElementById('main-container');
+            const bottomNav = document.getElementById('bottom-nav');
+            const bgMusic = document.getElementById('bg-music');
+            
+            // GOOGLE SCRIPT URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyLPVTnBMYN8EXL100CABGa0U_F4c1Vga_pk3qusZbtZj88M-ZY-rZDWT_IIYcMOK1D/exec';
+
+            // INTERSECTION OBSERVER UNTUK SOFT SCROLL FADE UP
+            const observerOptions = {
+                root: document.getElementById('main-container'),
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    } else {
+                        // Membenarkan animasi berulang apabila di skrol naik/turun
+                        entry.target.classList.remove('in-view');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up-element').forEach(el => {
+                fadeObserver.observe(el);
+            });
+
+            // FUNGSI LOAD WISHES DARI GOOGLE SHEETS
+            function loadWishes() {
+                const wishesDisplay = document.getElementById('wishes-display');
+                
+                fetch(scriptURL)
+                    .then(response => response.json())
+                    .then(data => {
+                        wishesDisplay.innerHTML = ''; 
+                        
+                        if(data && data.length > 0) {
+                            data.forEach(item => {
+                                const newWish = document.createElement('div');
+                                newWish.className = 'wish-item';
+                                newWish.innerHTML = `
+                                    <div class="wish-name">${item.name}</div>
+                                    <div class="wish-text">${item.message}</div>
+                                `;
+                                wishesDisplay.appendChild(newWish);
+                            });
+                        } else {
+                            // Paparan kosong (Empty State) yang baru
+                            wishesDisplay.innerHTML = `
+                                <div style="text-align: center; padding: 20px; font-style: italic; color: #666;">
+                                    Be the first to leave a wish!
+                                </div>
+                            `;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading wishes:', error);
+                        // Paparan kosong (Empty State) jika ralat
+                        wishesDisplay.innerHTML = `
+                            <div style="text-align: center; padding: 20px; font-style: italic; color: #666;">
+                                Be the first to leave a wish!
+                            </div>
+                        `;
+                    });
+            }
+
+            // Muat turun ucapan sejurus link jemputan dibuka
+            loadWishes();
+
+            // Open Invitation Logic With 3 Seconds Delay, But Immediate Music
+            btnOpen.addEventListener('click', () => {
+                // Play music IMMEDIATELY upon click
+                bgMusic.play().catch(e => console.log("Audio autoplay prevented"));
+                document.getElementById('album-art').classList.add('playing');
+
+                // Open the glass doors
+                coverScreen.classList.add('open');
+                
+                // Instantly hide the "Open Invitation" button so the video can be watched without obstruction
+                document.querySelector('.cover-content').style.opacity = '0';
+                
+                // Wait 3 seconds (3000ms) before transitioning to the main content
+                setTimeout(() => {
+                    coverScreen.style.transition = 'opacity 1s ease';
+                    coverScreen.style.opacity = '0'; // Smooth fade out of the hero video section
+                    
+                    setTimeout(() => {
+                        coverScreen.style.display = 'none';
+                        mainContainer.classList.add('visible');
+                        bottomNav.classList.add('visible');
+                        
+                        // Start Glitter effect on the main page
+                        initGlitter();
+                    }, 1000); // 1 second waiting for fade out effect
+                }, 3000); // 3 seconds wait
+            });
+
+            // Popup Logic
+            const navItems = document.querySelectorAll('.nav-item');
+            const popupOverlay = document.getElementById('popup-container');
+            const popupCards = document.querySelectorAll('.popup-card');
+            const closeBtns = document.querySelectorAll('.close-btn');
+
+            function openPopup(targetId) {
+                // Hide all cards first
+                popupCards.forEach(card => card.style.display = 'none');
+                // Show selected card
+                document.getElementById(targetId).style.display = 'block';
+                // Show overlay
+                popupOverlay.classList.add('active');
+            }
+
+            function closePopup() {
+                popupOverlay.classList.remove('active');
+            }
+
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const target = e.currentTarget.getAttribute('data-target');
+                    openPopup(target);
+                });
+            });
+
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', closePopup);
+            });
+
+            // Close on overlay click
+            popupOverlay.addEventListener('click', (e) => {
+                if(e.target === popupOverlay) closePopup();
+            });
+
+            // --- GOOGLE SCRIPT FORM SUBMISSION ---
+            const btnSubmitWish = document.getElementById('btn-submit-wish');
+            
+            btnSubmitWish.addEventListener('click', () => {
+                const name = document.getElementById('wish-name').value;
+                const message = document.getElementById('wish-msg').value;
+
+                if(!name || !message) {
+                    alert('Please enter your name and wishes.');
+                    return;
+                }
+
+                btnSubmitWish.innerText = 'Submitting...';
+                btnSubmitWish.disabled = true;
+
+                const formData = new FormData();
+                formData.append('Name', name);
+                formData.append('Wishes', message);
+
+                // Tambahan mode: 'no-cors' bagi mengelakkan error sekatan browser pada borang
+                fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors'})
+                    .then(() => {
+                        alert('Thank you for your wishes!');
+                        
+                        // AUTO DISPLAY WISHES (Adding dynamically to the list locally for immediate feedback)
+                        const wishesDisplay = document.getElementById('wishes-display');
+                        
+                        // Jika dalam list ada mesej empty state, buang dulu
+                        if(wishesDisplay.innerHTML.includes('Be the first')) {
+                            wishesDisplay.innerHTML = '';
+                        }
+
+                        const newWish = document.createElement('div');
+                        newWish.className = 'wish-item';
+                        
+                        const nameDiv = document.createElement('div');
+                        nameDiv.className = 'wish-name';
+                        nameDiv.innerText = name;
+                        
+                        const textDiv = document.createElement('div');
+                        textDiv.className = 'wish-text';
+                        textDiv.innerText = message;
+                        
+                        newWish.appendChild(nameDiv);
+                        newWish.appendChild(textDiv);
+
+                        // Put new wish at the very top of the list
+                        wishesDisplay.insertBefore(newWish, wishesDisplay.firstChild);
+
+                        // Clear the input fields
+                        document.getElementById('wish-name').value = '';
+                        document.getElementById('wish-msg').value = '';
+                        btnSubmitWish.innerText = 'Submit Wish';
+                        btnSubmitWish.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Error!', error.message);
+                        alert('Error submitting wishes. Please try again.');
+                        btnSubmitWish.innerText = 'Submit Wish';
+                        btnSubmitWish.disabled = false;
+                    });
+            });
+
+            // Music Player Logic
+            const btnPlay = document.getElementById('btn-play');
+            const btnMute = document.getElementById('btn-mute');
+            const volCtrl = document.getElementById('volume-ctrl');
+            const albumArt = document.getElementById('album-art');
+
+            btnPlay.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    bgMusic.play();
+                    btnPlay.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    albumArt.classList.add('playing');
+                } else {
+                    bgMusic.pause();
+                    btnPlay.innerHTML = '<i class="fa-solid fa-play"></i>';
+                    albumArt.classList.remove('playing');
+                }
+            });
+
+            btnMute.addEventListener('click', () => {
+                bgMusic.muted = !bgMusic.muted;
+                if (bgMusic.muted) {
+                    btnMute.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                } else {
+                    btnMute.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                }
+            });
+
+            volCtrl.addEventListener('input', (e) => {
+                bgMusic.volume = e.target.value;
+                if(e.target.value == 0) {
+                    bgMusic.muted = true;
+                    btnMute.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                } else {
+                    bgMusic.muted = false;
+                    btnMute.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                }
+            });
+
+            // Glitter Effect Logic - Constrained to app-wrapper
+            function initGlitter() {
+                const wrapper = document.getElementById('app-wrapper');
+                const canvas = document.getElementById('glitter-canvas');
+                const ctx = canvas.getContext('2d');
+                
+                canvas.width = wrapper.clientWidth;
+                canvas.height = wrapper.clientHeight;
+
+                const particlesArray = [];
+                const numberOfParticles = 50;
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height - canvas.height;
+                        this.size = Math.random() * 3 + 1;
+                        this.speedY = Math.random() * 1 + 0.5;
+                        this.speedX = (Math.random() - 0.5) * 0.5;
+                        // Theme colors for glitter: gold, cream, soft brown
+                        const colors = ['rgba(197, 168, 128, 0.8)', 'rgba(253, 251, 247, 0.8)', 'rgba(90, 68, 59, 0.5)'];
+                        this.color = colors[Math.floor(Math.random() * colors.length)];
+                    }
+                    update() {
+                        this.y += this.speedY;
+                        this.x += this.speedX;
+                        if (this.y > canvas.height) {
+                            this.y = 0 - this.size;
+                            this.x = Math.random() * canvas.width;
+                        }
+                    }
+                    draw() {
+                        ctx.fillStyle = this.color;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < particlesArray.length; i++) {
+                        particlesArray[i].update();
+                        particlesArray[i].draw();
+                    }
+                    requestAnimationFrame(animateParticles);
+                }
+
+                animateParticles();
+
+                // Handle resize bounds to stay inside the 3x5 container
+                window.addEventListener('resize', () => {
+                    canvas.width = wrapper.clientWidth;
+                    canvas.height = wrapper.clientHeight;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
